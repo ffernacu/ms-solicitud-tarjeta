@@ -3,10 +3,10 @@ package pe.ffernacu.domain.dto;
 import jakarta.validation.constraints.NotBlank;
 
 public record SolicitudTarjetaDTO(
-        @NotBlank
+        @NotBlank(message = "codigoAgencia no debe estar vacio")
         String codigoAgencia,
-        @NotBlank
+        @NotBlank(message = "codigoProducto no debe estar vacio")
         String codigoProducto,
-        @NotBlank
+        @NotBlank(message = "codigoCliente no debe estar vacio")
         String codigoCliente
 ) {}
