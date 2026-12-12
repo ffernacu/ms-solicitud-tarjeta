@@ -7,6 +7,7 @@ import lombok.Data;
 @Builder
 public class Evento {
     private String codigoSaga;
+    private String codigoEvento;
     private String tipo;
     private String fechaProceso;
 }

@@ -5,8 +5,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import pe.ffernacu.domain.dto.SolicitudTarjetaDTO;
 import pe.ffernacu.domain.exception.SolicitudDuplicadaException;
+import pe.ffernacu.domain.model.Evento;
 import pe.ffernacu.domain.model.SolicitudTarjeta;
 import pe.ffernacu.domain.repository.SolicitudTarjetaRepository;
+import pe.ffernacu.infrastructure.out.producer.EventoProducer;
+
+import java.util.UUID;
 
 @RequiredArgsConstructor
 @Slf4j
@@ -14,6 +18,7 @@ import pe.ffernacu.domain.repository.SolicitudTarjetaRepository;
 public class SolicitudTarjetaUseCase {
 
     private final SolicitudTarjetaRepository solicitudTarjetaRepository;
+    private final EventoProducer eventoProducer;
 
     public void procesar(SolicitudTarjetaDTO solicitudTarjetaDTO, String identificador){
 
@@ -22,6 +27,10 @@ public class SolicitudTarjetaUseCase {
                       value -> {throw new SolicitudDuplicadaException(identificador);},
                         () -> solicitudTarjetaRepository.registrar(map(identificador, solicitudTarjetaDTO))
                 );
+        eventoProducer.publicar(Evento.builder()
+                .codigoSaga(identificador)
+                .codigoEvento(UUID.randomUUID().toString())
+                .build());
         log.info("{}","procesado");
     }
 
